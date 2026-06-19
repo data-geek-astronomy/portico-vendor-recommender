@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portico — Vendor Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --accent: #0e9f6e;
+      --warn: #e3a008;
+      --danger: #e02424;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Nav */
+    nav {
+      background: var(--primary-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+    }
+    nav .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: .02em; }
+    nav .brand span { color: #93c5fd; }
+    nav a { color: #bfdbfe; text-decoration: none; font-size: .9rem; margin-left: 1.5rem; }
+    nav a:hover { color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 2.5rem 2rem 3.5rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: .5rem; }
+    .hero p  { font-size: 1rem; opacity: .85; max-width: 520px; margin: 0 auto; }
+
+    /* Main card */
+    .container { max-width: 900px; margin: -2rem auto 3rem; padding: 0 1rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      padding: 2rem;
+    }
+
+    .card h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem; color: var(--text); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .field label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: .35rem; text-transform: uppercase; letter-spacing: .04em; }
+    .field select {
+      width: 100%; padding: .6rem .9rem;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: .95rem; font-family: inherit; color: var(--text);
+      background: #fff; outline: none; cursor: pointer;
+      transition: border-color .15s;
+    }
+    .field select:focus { border-color: var(--primary); }
+
+    .btn-find {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: .75rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-find:hover { background: var(--primary-dark); }
+    .btn-find:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* Results */
+    #results { margin-top: 2rem; }
+    .results-header { font-size: .85rem; color: var(--muted); margin-bottom: .75rem; font-weight: 500; }
+
+    .vendor-cards { display: grid; gap: 1rem; }
+
+    .vendor-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0 1rem;
+      align-items: start;
+      transition: box-shadow .15s;
+    }
+    .vendor-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.09); }
+
+    .rank-badge {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .95rem; color: #fff;
+      flex-shrink: 0;
+    }
+    .rank-1 { background: #f59e0b; }
+    .rank-2 { background: #9ca3af; }
+    .rank-3 { background: #b45309; }
+
+    .vendor-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: .2rem; }
+    .vendor-meta { font-size: .82rem; color: var(--muted); margin-bottom: .6rem; }
+    .vendor-meta span { margin-right: .75rem; }
+
+    .metrics { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+    .metric {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .25rem .65rem;
+      font-size: .78rem;
+      display: flex; align-items: center; gap: .3rem;
+    }
+    .metric .label { color: var(--muted); }
+    .metric .val { font-weight: 600; }
+    .metric .val.good  { color: var(--accent); }
+    .metric .val.warn  { color: var(--warn); }
+    .metric .val.bad   { color: var(--danger); }
+
+    .score-pill {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 20px;
+      padding: .3rem .85rem;
+      font-weight: 700;
+      font-size: .9rem;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Spinner */
+    .spinner { display: none; text-align: center; padding: 2rem; }
+    .spinner.active { display: block; }
+    .dot-flashing { display: inline-block; position: relative; width: 10px; height: 10px;
+      border-radius: 5px; background: var(--primary); animation: dot-flashing 1s infinite alternate; }
+    .dot-flashing::before, .dot-flashing::after { content: ''; display: inline-block; position: absolute;
+      top: 0; width: 10px; height: 10px; border-radius: 5px; background: var(--primary); animation: dot-flashing 1s infinite alternate; }
+    .dot-flashing::before { left: -16px; animation-delay: 0s; }
+    .dot-flashing::after  { left: 16px;  animation-delay: .5s; }
+    @keyframes dot-flashing { 0%{opacity:1} 100%{opacity:.2} }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Portico <span>Vendor Recommender</span></div>
+  <div>
+    <a href="/">Recommend</a>
+    <a href="/dashboard">Dashboard</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Find the Best Vendor for the Job</h1>
+  <p>Ranked by resolution speed, resident satisfaction, cost efficiency, and callback rate across your portfolio.</p>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>New Maintenance Request</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>Community</label>
+        <select id="community">
+          <option value="">— Select community —</option>
+          {% for c in communities %}
+          <option value="{{ c.community_id }}">{{ c.community_name }} ({{ c.market }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Job Type</label>
+        <select id="job_type">
+          <option value="">— Select job type —</option>
+          {% for j in job_types %}
+          <option value="{{ j.job_type_id }}">{{ j.job_type_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button class="btn-find" id="findBtn" onclick="findVendors()">Find Top Vendors</button>
+
+    <div id="results"></div>
+    <div class="spinner" id="spinner"><div class="dot-flashing"></div></div>
+  </div>
+</div>
+
+<script>
+async function findVendors() {
+  const community = document.getElementById('community').value;
+  const job_type  = document.getElementById('job_type').value;
+  const btn       = document.getElementById('findBtn');
+  const results   = document.getElementById('results');
+  const spinner   = document.getElementById('spinner');
+
+  if (!community || !job_type) {
+    results.innerHTML = '<p class="no-results">Please select both a community and job type.</p>';
+    return;
+  }
+
+  btn.disabled = true;
+  results.innerHTML = '';
+  spinner.classList.add('active');
+
+  try {
+    const resp = await fetch('/recommend', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({job_type_id: job_type, community_id: community})
+    });
+    const data = await resp.json();
+    spinner.classList.remove('active');
+    btn.disabled = false;
+
+    if (!Array.isArray(data) || data.length === 0) {
+      results.innerHTML = '<p class="no-results">No vendors found for this category and market. Try a different combination.</p>';
+      return;
+    }
+
+    const communityLabel = document.getElementById('community').selectedOptions[0].text;
+    const jobLabel       = document.getElementById('job_type').selectedOptions[0].text;
+
+    let html = `<p class="results-header">Top ${data.length} vendors for <strong>${jobLabel}</strong> at <strong>${communityLabel}</strong></p>`;
+    html += '<div class="vendor-cards">';
+
+    data.forEach((v, i) => {
+      const rank = i + 1;
+      const scoreDisplay = (v.composite_score * 100).toFixed(1);
+      const satClass  = v.avg_satisfaction >= 4.0 ? 'good' : v.avg_satisfaction >= 3.0 ? 'warn' : 'bad';
+      const speedClass = v.avg_resolution_days <= 2 ? 'good' : v.avg_resolution_days <= 4 ? 'warn' : 'bad';
+      const cbClass   = v.callback_rate <= 10 ? 'good' : v.callback_rate <= 25 ? 'warn' : 'bad';
+
+      html += `
+      <div class="vendor-card">
+        <div class="rank-badge rank-${rank}">${rank}</div>
+        <div class="vendor-info">
+          <h3>${v.vendor_name}</h3>
+          <div class="vendor-meta">
+            <span>📍 ${v.market}</span>
+            <span>📞 ${v.phone || '—'}</span>
+            <span>✉️ ${v.contact_email || '—'}</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="label">Satisfaction</span><span class="val ${satClass}">${v.avg_satisfaction}/5</span></div>
+            <div class="metric"><span class="label">Avg Resolution</span><span class="val ${speedClass}">${v.avg_resolution_days}d</span></div>
+            <div class="metric"><span class="label">Avg Cost</span><span class="val">$${v.avg_cost}</span></div>
+            <div class="metric"><span class="label">Callback Rate</span><span class="val ${cbClass}">${v.callback_rate}%</span></div>
+            <div class="metric"><span class="label">Jobs</span><span class="val">${v.job_count}</span></div>
+          </div>
+        </div>
+        <div class="score-pill">${scoreDisplay}</div>
+      </div>`;
+    });
+
+    html += '</div>';
+    results.innerHTML = html;
+  } catch(e) {
+    spinner.classList.remove('active');
+    btn.disabled = false;
+    results.innerHTML = '<p class="no-results">Error fetching recommendations. Please try again.</p>';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portico — Vendor Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1a56db; --primary-dark: #1e429f; --accent: #0e9f6e;
+      --warn: #e3a008; --danger: #e02424;
+      --bg: #f3f4f6; --card: #fff; --text: #111827; --muted: #6b7280; --border: #e5e7eb;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    nav {
+      background: var(--primary-dark); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+    }
+    nav .brand { font-weight: 700; font-size: 1.1rem; }
+    nav .brand span { color: #93c5fd; }
+    nav a { color: #bfdbfe; text-decoration: none; font-size: .9rem; margin-left: 1.5rem; }
+    nav a:hover { color: #fff; }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff; padding: 2rem 2rem 3rem;
+    }
+    .page-header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: .25rem; }
+    .page-header p { opacity: .8; font-size: .95rem; }
+
+    .container { max-width: 1100px; margin: -2rem auto 3rem; padding: 0 1rem; }
+
+    .card { background: var(--card); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08); padding: 1.5rem; margin-bottom: 1.5rem; }
+    .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+
+    /* Filters */
+    .filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: flex-end; }
+    .filter-group label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .04em; }
+    .filter-group select {
+      padding: .5rem .8rem; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: .9rem; font-family: inherit; color: var(--text); background: #fff; cursor: pointer;
+    }
+    .filter-group select:focus { outline: none; border-color: var(--primary); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    thead tr { border-bottom: 2px solid var(--border); }
+    th { padding: .6rem .8rem; text-align: left; font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+    tbody tr:hover { background: #f9fafb; }
+    td { padding: .65rem .8rem; }
+
+    .score-bar-wrap { display: flex; align-items: center; gap: .5rem; }
+    .score-bar { height: 8px; border-radius: 4px; background: var(--primary); min-width: 4px; }
+    .score-val { font-weight: 700; font-size: .88rem; }
+
+    .badge {
+      display: inline-block; padding: .2rem .55rem; border-radius: 12px;
+      font-size: .75rem; font-weight: 600;
+    }
+    .badge.good  { background: #d1fae5; color: #065f46; }
+    .badge.warn  { background: #fef3c7; color: #92400e; }
+    .badge.bad   { background: #fee2e2; color: #991b1b; }
+
+    /* Summary KPI cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi { background: var(--card); border-radius: 10px; padding: 1rem 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .kpi .kpi-label { font-size: .75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; }
+    .kpi .kpi-val { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+    .kpi .kpi-sub { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Portico <span>Vendor Recommender</span></div>
+  <div>
+    <a href="/">Recommend</a>
+    <a href="/dashboard">Dashboard</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Vendor Performance Dashboard</h1>
+  <p>Portfolio-wide leaderboard — filter by market or job type to drill down.</p>
+</div>
+
+<div class="container">
+
+  <!-- KPI strip -->
+  {% set total_vendors = stats | map(attribute='vendor_id') | list | unique | list | length %}
+  {% set total_jobs = stats | sum(attribute='job_count') | int %}
+  {% set avg_score = (stats | sum(attribute='composite_score') / (stats | length)) if stats else 0 %}
+  {% set avg_sat = (stats | sum(attribute='avg_satisfaction') / (stats | length)) if stats else 0 %}
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Active Vendors</div>
+      <div class="kpi-val">{{ stats | map(attribute='vendor_id') | list | length }}</div>
+      <div class="kpi-sub">across all markets</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Jobs</div>
+      <div class="kpi-val">{{ total_jobs }}</div>
+      <div class="kpi-sub">historical records</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg Score</div>
+      <div class="kpi-val">{{ "%.0f"|format(avg_score * 100) }}</div>
+      <div class="kpi-sub">portfolio average</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg Satisfaction</div>
+      <div class="kpi-val">{{ "%.1f"|format(avg_sat) }}/5</div>
+      <div class="kpi-sub">resident rating</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Vendor Leaderboard</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label>Market</label>
+        <select id="f-market" onchange="filterTable()">
+          <option value="">All Markets</option>
+          {% for m in stats | map(attribute='market') | list | unique | sort %}
+          <option value="{{ m }}">{{ m }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Job Type</label>
+        <select id="f-jobtype" onchange="filterTable()">
+          <option value="">All Job Types</option>
+          {% for jt in job_types %}
+          <option value="{{ jt.job_type_id }}">{{ jt.job_type_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="leaderboard">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Vendor</th>
+            <th>Market</th>
+            <th>Job Type</th>
+            <th>Score</th>
+            <th>Satisfaction</th>
+            <th>Avg Resolution</th>
+            <th>Avg Cost</th>
+            <th>Callback %</th>
+            <th>Jobs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in stats %}
+          <tr data-market="{{ v.market }}" data-jtype="{{ v.job_type_id }}">
+            <td style="color:var(--muted); font-weight:600;">{{ loop.index }}</td>
+            <td style="font-weight:600;">{{ v.vendor_name }}</td>
+            <td>{{ v.market }}</td>
+            <td>{{ v.job_type_id }}</td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar" style="width:{{ (v.composite_score * 120)|int }}px"></div>
+                <span class="score-val">{{ "%.1f"|format(v.composite_score * 100) }}</span>
+              </div>
+            </td>
+            <td>
+              {% if v.avg_satisfaction >= 4.0 %}
+                <span class="badge good">{{ "%.2f"|format(v.avg_satisfaction) }}</span>
+              {% elif v.avg_satisfaction >= 3.0 %}
+                <span class="badge warn">{{ "%.2f"|format(v.avg_satisfaction) }}</span>
+              {% else %}
+                <span class="badge bad">{{ "%.2f"|format(v.avg_satisfaction) }}</span>
+              {% endif %}
+            </td>
+            <td>{{ v.avg_resolution_days }}d</td>
+            <td>${{ "%.0f"|format(v.avg_cost) }}</td>
+            <td>
+              {% if v.callback_rate <= 10 %}
+                <span class="badge good">{{ v.callback_rate }}%</span>
+              {% elif v.callback_rate <= 25 %}
+                <span class="badge warn">{{ v.callback_rate }}%</span>
+              {% else %}
+                <span class="badge bad">{{ v.callback_rate }}%</span>
+              {% endif %}
+            </td>
+            <td>{{ v.job_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterTable() {
+  const market  = document.getElementById('f-market').value;
+  const jobtype = document.getElementById('f-jobtype').value;
+  let rank = 1;
+  document.querySelectorAll('#leaderboard tbody tr').forEach(row => {
+    const mMatch = !market  || row.dataset.market === market;
+    const jMatch = !jobtype || row.dataset.jtype  === jobtype;
+    row.style.display = (mMatch && jMatch) ? '' : 'none';
+    if (mMatch && jMatch) { row.cells[0].textContent = rank++; }
+  });
+}
+</script>
+</body>
+</html>

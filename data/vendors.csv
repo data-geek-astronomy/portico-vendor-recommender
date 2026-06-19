@@ -1,0 +1,74 @@
+vendor_id,vendor_name,job_type_id,job_type_name,market,contact_email,phone,active
+V001,CoolBreeze HVAC,JT01,HVAC,Austin,ops@coolbreezehvac.com,(450) 428-3286,True
+V002,CoolBreeze HVAC,JT01,HVAC,Atlanta,ops@coolbreezehvac.com,(954) 304-9935,True
+V003,CoolBreeze HVAC,JT01,HVAC,Phoenix,ops@coolbreezehvac.com,(289) 804-7912,True
+V004,CoolBreeze HVAC,JT01,HVAC,Dallas,ops@coolbreezehvac.com,(232) 230-2535,True
+V005,AirPro Services,JT01,HVAC,Dallas,ops@airproservices.com,(774) 403-9928,True
+V006,AirPro Services,JT01,HVAC,Austin,ops@airproservices.com,(629) 425-8359,True
+V007,PolarAir Tech,JT01,HVAC,Phoenix,ops@polarairtech.com,(548) 484-3547,True
+V008,PolarAir Tech,JT01,HVAC,Austin,ops@polarairtech.com,(420) 981-6514,True
+V009,PolarAir Tech,JT01,HVAC,Denver,ops@polarairtech.com,(304) 294-7224,True
+V010,PolarAir Tech,JT01,HVAC,Dallas,ops@polarairtech.com,(299) 567-6635,True
+V011,ClimateKing,JT01,HVAC,Phoenix,ops@climateking.com,(749) 327-7201,True
+V012,ClimateKing,JT01,HVAC,Austin,ops@climateking.com,(280) 765-5803,True
+V013,ClimateKing,JT01,HVAC,Atlanta,ops@climateking.com,(843) 833-6925,True
+V014,ClimateKing,JT01,HVAC,Dallas,ops@climateking.com,(791) 396-2139,True
+V015,FlowRight Plumbing,JT02,Plumbing,Dallas,ops@flowrightplumbing.com,(281) 438-2654,True
+V016,FlowRight Plumbing,JT02,Plumbing,Phoenix,ops@flowrightplumbing.com,(589) 484-8428,True
+V017,AquaFix Pro,JT02,Plumbing,Phoenix,ops@aquafixpro.com,(414) 886-5374,True
+V018,AquaFix Pro,JT02,Plumbing,Dallas,ops@aquafixpro.com,(918) 899-2169,True
+V019,AquaFix Pro,JT02,Plumbing,Denver,ops@aquafixpro.com,(823) 850-3803,True
+V020,AquaFix Pro,JT02,Plumbing,Atlanta,ops@aquafixpro.com,(746) 946-5010,True
+V021,PipeMasters,JT02,Plumbing,Denver,ops@pipemasters.com,(476) 855-4598,True
+V022,PipeMasters,JT02,Plumbing,Atlanta,ops@pipemasters.com,(901) 532-1916,True
+V023,DrainElite,JT02,Plumbing,Austin,ops@drainelite.com,(610) 474-2084,True
+V024,DrainElite,JT02,Plumbing,Phoenix,ops@drainelite.com,(416) 780-6155,True
+V025,BrightWire Electric,JT03,Electrical,Denver,ops@brightwireelectric.com,(858) 669-3340,True
+V026,BrightWire Electric,JT03,Electrical,Atlanta,ops@brightwireelectric.com,(471) 342-5040,True
+V027,VoltTech Services,JT03,Electrical,Atlanta,ops@volttechservices.com,(797) 608-6930,True
+V028,VoltTech Services,JT03,Electrical,Phoenix,ops@volttechservices.com,(424) 341-9348,True
+V029,VoltTech Services,JT03,Electrical,Denver,ops@volttechservices.com,(705) 293-1771,True
+V030,VoltTech Services,JT03,Electrical,Dallas,ops@volttechservices.com,(312) 356-3621,True
+V031,PowerEdge Electric,JT03,Electrical,Denver,ops@poweredgeelectric.com,(810) 679-9669,True
+V032,PowerEdge Electric,JT03,Electrical,Austin,ops@poweredgeelectric.com,(457) 766-1188,True
+V033,PowerEdge Electric,JT03,Electrical,Dallas,ops@poweredgeelectric.com,(896) 938-2876,True
+V034,PowerEdge Electric,JT03,Electrical,Phoenix,ops@poweredgeelectric.com,(898) 749-5371,True
+V035,CircuitPros,JT03,Electrical,Phoenix,ops@circuitpros.com,(361) 664-1053,True
+V036,CircuitPros,JT03,Electrical,Austin,ops@circuitpros.com,(939) 936-5315,True
+V037,CircuitPros,JT03,Electrical,Dallas,ops@circuitpros.com,(712) 980-3927,True
+V038,CircuitPros,JT03,Electrical,Atlanta,ops@circuitpros.com,(719) 308-5889,True
+V039,AppliancePro,JT04,Appliance,Atlanta,ops@appliancepro.com,(980) 365-9837,True
+V040,AppliancePro,JT04,Appliance,Dallas,ops@appliancepro.com,(997) 743-1009,True
+V041,AppliancePro,JT04,Appliance,Austin,ops@appliancepro.com,(813) 531-9005,True
+V042,AppliancePro,JT04,Appliance,Denver,ops@appliancepro.com,(219) 314-6947,True
+V043,FixIt Appliance,JT04,Appliance,Dallas,ops@fixitappliance.com,(780) 280-2403,True
+V044,FixIt Appliance,JT04,Appliance,Austin,ops@fixitappliance.com,(949) 697-2133,True
+V045,FixIt Appliance,JT04,Appliance,Denver,ops@fixitappliance.com,(978) 745-3060,True
+V046,TechRepair Co,JT04,Appliance,Denver,ops@techrepairco.com,(471) 740-7932,True
+V047,TechRepair Co,JT04,Appliance,Dallas,ops@techrepairco.com,(416) 752-4295,True
+V048,ApplianceKing,JT04,Appliance,Phoenix,ops@applianceking.com,(648) 729-8397,True
+V049,ApplianceKing,JT04,Appliance,Denver,ops@applianceking.com,(323) 453-4681,True
+V050,ApplianceKing,JT04,Appliance,Atlanta,ops@applianceking.com,(265) 546-1344,True
+V051,ApplianceKing,JT04,Appliance,Dallas,ops@applianceking.com,(802) 767-4770,True
+V052,GreenScape Pro,JT05,Landscaping,Dallas,ops@greenscapepro.com,(434) 269-1514,True
+V053,GreenScape Pro,JT05,Landscaping,Austin,ops@greenscapepro.com,(538) 272-9423,True
+V054,GreenScape Pro,JT05,Landscaping,Denver,ops@greenscapepro.com,(443) 485-8953,True
+V055,GreenScape Pro,JT05,Landscaping,Phoenix,ops@greenscapepro.com,(419) 752-3167,True
+V056,LawnMasters,JT05,Landscaping,Atlanta,ops@lawnmasters.com,(616) 394-2545,True
+V057,LawnMasters,JT05,Landscaping,Denver,ops@lawnmasters.com,(299) 874-8062,True
+V058,LawnMasters,JT05,Landscaping,Austin,ops@lawnmasters.com,(562) 633-7735,True
+V059,LawnMasters,JT05,Landscaping,Dallas,ops@lawnmasters.com,(678) 946-1887,True
+V060,BloomCare Services,JT05,Landscaping,Austin,ops@bloomcareservices.com,(311) 454-4139,True
+V061,BloomCare Services,JT05,Landscaping,Atlanta,ops@bloomcareservices.com,(394) 749-8350,True
+V062,BloomCare Services,JT05,Landscaping,Dallas,ops@bloomcareservices.com,(343) 632-4006,True
+V063,BloomCare Services,JT05,Landscaping,Phoenix,ops@bloomcareservices.com,(485) 673-5092,True
+V064,TerraGreen,JT05,Landscaping,Denver,ops@terragreen.com,(251) 867-9856,True
+V065,TerraGreen,JT05,Landscaping,Austin,ops@terragreen.com,(215) 295-4872,True
+V066,HandyPro Services,JT06,General Maintenance,Denver,ops@handyproservices.com,(692) 418-7570,True
+V067,HandyPro Services,JT06,General Maintenance,Atlanta,ops@handyproservices.com,(260) 368-7209,True
+V068,FixAll Maintenance,JT06,General Maintenance,Denver,ops@fixallmaintenance.com,(665) 492-7930,True
+V069,FixAll Maintenance,JT06,General Maintenance,Phoenix,ops@fixallmaintenance.com,(913) 948-8973,True
+V070,ProCare Repair,JT06,General Maintenance,Dallas,ops@procarerepair.com,(422) 259-9883,True
+V071,ProCare Repair,JT06,General Maintenance,Phoenix,ops@procarerepair.com,(262) 965-6138,True
+V072,AllFix Solutions,JT06,General Maintenance,Austin,ops@allfixsolutions.com,(714) 743-3579,True
+V073,AllFix Solutions,JT06,General Maintenance,Denver,ops@allfixsolutions.com,(258) 720-2312,True

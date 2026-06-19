@@ -1,0 +1,7 @@
+job_type_id,job_type_name,description
+JT01,HVAC,"Heating, ventilation, and cooling repairs"
+JT02,Plumbing,"Pipe, drain, and fixture repairs"
+JT03,Electrical,"Wiring, panel, and outlet work"
+JT04,Appliance,Appliance installation and repair
+JT05,Landscaping,Grounds maintenance and improvement
+JT06,General Maintenance,Minor repairs and handyman tasks
